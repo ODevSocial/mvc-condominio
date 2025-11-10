@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Apartamentos - Sistema Condomínio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Relatório de Apartamentos</h2>
+            <div>
+                <a th:href="@{/cad-apto}" class="btn btn-success me-2">Novo Apartamento</a>
+                <a th:href="@{/cad-prop}" class="btn btn-outline-success">Cadastrar Proprietário</a>
+            </div>
+        </div>
+
+        <div th:if="${apartamentos.empty}" class="alert alert-info">
+            Nenhum apartamento cadastrado no sistema.
+        </div>
+
+        <div th:unless="${apartamentos.empty}" class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Número</th>
+                        <th>Quartos</th>
+                        <th>Tipo Ocupação</th>
+                        <th>Proprietário</th>
+                        <th>Telefone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="apto : ${apartamentos}">
+                        <td th:text="${apto.numeroPorta}"></td>
+                        <td th:text="${apto.quantidadeQuartos}"></td>
+                        <td>
+                            <span th:switch="${apto.tipoOcupacao}">
+                                <span th:case="'Proprietário'" class="badge bg-success" th:text="${apto.tipoOcupacao}"></span>
+                                <span th:case="'Inquilino'" class="badge bg-warning" th:text="${apto.tipoOcupacao}"></span>
+                                <span th:case="'Vazio'" class="badge bg-secondary" th:text="${apto.tipoOcupacao}"></span>
+                            </span>
+                        </td>
+                        <td th:text="${apto.proprietario.nome}"></td>
+                        <td th:text="${apto.proprietario.telefone}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-3">
+            <a th:href="@{/}" class="btn btn-secondary">Voltar ao Início</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
